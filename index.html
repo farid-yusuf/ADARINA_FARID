@@ -4,126 +4,94 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#641d32">
-  <title>ADARI UM BUTON | Sistem Informasi Akademik Pengajaran</title>
+  <meta name="description" content="ADARI — Administrasi Pengajaran, Metadata & Akademik UM Buton">
+  <title>ADARI UM BUTON | Ruang Akademik Digital</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <div class="app-shell">
-    <aside class="sidebar" id="sidebar">
-      <div class="brand">
-        <div class="brand-mark">A</div>
-        <div><div class="brand-name">ADARI</div><div class="brand-sub">UM BUTON</div></div>
-        <button class="icon-btn close-sidebar" id="closeSidebar" aria-label="Tutup menu">×</button>
+<div class="app-shell">
+  <aside class="sidebar" id="sidebar">
+    <div class="brand">
+      <img src="assets/logo-adari.webp" alt="Logo ADARI" class="brand-logo">
+      
+      <button class="icon-btn close-sidebar" id="closeSidebar" aria-label="Tutup menu">×</button>
+    </div>
+    <div class="side-label">RUANG AKADEMIK</div>
+    <nav class="nav" aria-label="Navigasi utama">
+      <a class="nav-link active" href="#dashboard" data-page="dashboard"><span class="nav-icon">⌂</span>Dashboard</a>
+      <a class="nav-link" href="#matakuliah" data-page="matakuliah"><span class="nav-icon">▤</span>Mata Kuliah</a>
+      <a class="nav-link" href="#mahasiswa" data-page="mahasiswa"><span class="nav-icon">♙</span>Mahasiswa</a>
+      <a class="nav-link" href="#materi" data-page="materi"><span class="nav-icon">▣</span>Materi & Video</a>
+      <a class="nav-link" href="#tugas" data-page="tugas"><span class="nav-icon">☷</span>Tugas</a>
+      <a class="nav-link" href="#ujian" data-page="ujian"><span class="nav-icon">✎</span>UTS & UAS</a>
+      <a class="nav-link" href="#penilaian" data-page="penilaian"><span class="nav-icon">◎</span>Penilaian</a>
+    </nav>
+    <div class="sidebar-bottom">
+      <div class="semester-card"><div class="semester-kicker">TAHUN AKADEMIK AKTIF</div><strong>2026/2027</strong><span>Semester Ganjil</span></div>
+      <div class="owner-mini">
+        <img src="assets/farid-yusuf.webp" alt="Farid Yusuf Nur Achmad">
+        <div><b>Farid Yusuf Nur Achmad</b><span>Penggagas & Pengembang ADARI</span></div>
       </div>
-      <div class="side-label">MENU UTAMA</div>
-      <nav class="nav">
-        <a class="nav-link active" href="#dashboard" data-page="dashboard"><span class="nav-icon">⌂</span>Dashboard</a>
-        <a class="nav-link" href="#matakuliah" data-page="matakuliah"><span class="nav-icon">▤</span>Mata Kuliah</a>
-        <a class="nav-link" href="#mahasiswa" data-page="mahasiswa"><span class="nav-icon">♙</span>Mahasiswa</a>
-        <a class="nav-link" href="#materi" data-page="materi"><span class="nav-icon">▣</span>Materi & Video</a>
-        <a class="nav-link" href="#tugas" data-page="tugas"><span class="nav-icon">☷</span>Tugas</a>
-        <a class="nav-link" href="#ujian" data-page="ujian"><span class="nav-icon">✎</span>UTS & UAS</a>
-        <a class="nav-link" href="#penilaian" data-page="penilaian"><span class="nav-icon">◎</span>Penilaian</a>
-      </nav>
-      <div class="sidebar-bottom">
-        <div class="semester-card">
-          <div class="semester-kicker">TAHUN AKADEMIK AKTIF</div>
-          <strong>2026/2027</strong>
-          <span>Ganjil</span>
-        </div>
-        <div class="sidebar-footer">Universitas Muhammadiyah Buton<br><span>Ruang belajar digital dosen</span></div>
+      <div class="sidebar-footer">Universitas Muhammadiyah Buton<br><span>Administrasi Pengajaran, Metadata & Akademik</span></div>
+    </div>
+  </aside>
+
+  <main class="main">
+    <header class="topbar">
+      <div class="top-left"><button class="icon-btn menu-btn" id="menuBtn" aria-label="Buka menu">☰</button><div class="breadcrumb">ADARI <span>/</span> <b id="crumb">Dashboard</b></div></div>
+      <div class="top-actions">
+        <div class="academic-pill"><span class="status-dot"></span> TA 2026/2027 <i>•</i> Ganjil</div>
+        <div class="role-switch" aria-label="Pratinjau peran"><span>Pratinjau</span><button class="role-btn active" data-role="dosen">Dosen</button><button class="role-btn" data-role="mahasiswa">Mahasiswa</button></div>
+        <div class="profile-mini"><img src="assets/farid-yusuf.webp" alt="Foto Farid Yusuf" class="profile-photo"><div class="profile-text"><strong>Farid Yusuf Nur Achmad</strong><span>Penggagas & Pengembang</span></div></div>
       </div>
-    </aside>
+    </header>
 
-    <main class="main">
-      <header class="topbar">
-        <div class="top-left">
-          <button class="icon-btn menu-btn" id="menuBtn" aria-label="Buka menu">☰</button>
-          <div class="breadcrumb">ADARI <span>/</span> <b id="crumb">Dashboard</b></div>
-        </div>
-        <div class="top-actions">
-          <div class="academic-pill"><span class="status-dot"></span> TA 2026/2027 · Ganjil</div>
-          <button class="icon-btn notification" title="Notifikasi">♧<i></i></button>
-          <div class="profile-mini">
-            <div class="avatar">FY</div>
-            <div class="profile-text"><strong>Farid Yusuf Nur Achmad</strong><span>Dosen Pengampu</span></div>
-          </div>
-        </div>
-      </header>
+    <section class="content" id="dashboardPage">
+      <div class="ticker"><span class="ticker-label">INFO ADARI</span><div class="ticker-window"><div class="ticker-track">Selamat datang di ADARI UM BUTON — Ruang akademik digital untuk pembelajaran yang terarah, terukur, dan terdokumentasi. <b>•</b> Informasi perkuliahan, materi, tugas, UTS, UAS, dan evaluasi tersedia dalam satu ruang. <b>•</b> Mari membangun budaya akademik yang aktif dan bertanggung jawab. <b>•</b></div></div></div>
 
-      <section class="content" id="dashboardPage">
-        <div class="welcome-row">
-          <div>
-            <div class="eyebrow">SISTEM INFORMASI AKADEMIK PENGAJARAN</div>
-            <h1>Selamat datang, Pak Farid.</h1>
-            <p class="muted">Kelola perkuliahan, materi, aktivitas mahasiswa, dan evaluasi dalam satu ruang digital.</p>
-          </div>
-          <div class="date-chip"><span>◷</span><div><small>TAHUN AKADEMIK</small><b>2026 / 2027</b></div></div>
-        </div>
+      <div class="welcome-row">
+        <div><div class="eyebrow" id="welcomeEyebrow">SISTEM INFORMASI AKADEMIK PENGAJARAN</div><h1 id="welcomeTitle">Selamat Datang di ADARI UM BUTON.</h1><p class="muted" id="welcomeDesc">Kelola perkuliahan, materi, aktivitas mahasiswa, dan evaluasi dalam satu ruang digital.</p></div>
+        <div class="date-chip"><span>◷</span><div><small>TAHUN AKADEMIK</small><b>2026 / 2027</b></div></div>
+      </div>
 
-        <div class="hero">
-          <div class="hero-copy">
-            <div class="hero-tag"><span></span> DIGITAL TEACHING SPACE</div>
-            <h2>Ruang belajar yang<br><em>terarah dan terukur.</em></h2>
-            <p>Satukan materi, video pembelajaran, tugas, ujian, dan evaluasi mahasiswa dalam satu sistem pengajaran.</p>
-            <button class="btn btn-gold" data-go="matakuliah">Kelola Mata Kuliah <span>→</span></button>
-          </div>
-          <div class="hero-visual">
-            <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
-            <div class="campus-symbol"><div class="symbol-roof"></div><div class="symbol-building"><i></i><i></i><i></i><i></i></div><div class="symbol-base"></div></div>
-            <div class="hero-seal">UM<br><b>BUTON</b></div>
-            <div class="hero-caption">UNIVERSITAS<br>MUHAMMADIYAH BUTON</div>
-          </div>
-        </div>
+      <div class="hero">
+        <div class="hero-photo"></div><div class="hero-overlay"></div>
+        <div class="hero-copy"><div class="hero-tag"><span></span> DIGITAL ACADEMIC SPACE</div><h2 id="heroTitle">Belajar, bertumbuh,<br><em>dan berdampak.</em></h2><p id="heroDesc">Satu ruang digital untuk menghubungkan dosen, mahasiswa, materi pembelajaran, dan aktivitas akademik.</p><button class="btn btn-gold" data-go="matakuliah" id="heroButton">Jelajahi Ruang Kuliah <span>→</span></button></div>
+        <div class="hero-brand"><img src="assets/logo-adari.webp" alt="ADARI"><span>ADMINISTRASI PENGAJARAN<br>METADATA & AKADEMIK</span></div>
+        <div class="hero-caption">UNIVERSITAS MUHAMMADIYAH BUTON</div>
+      </div>
 
-        <div class="section-heading">
-          <div><h3>Ringkasan Pengajaran</h3><p class="muted">Gambaran aktivitas akademik semester berjalan.</p></div>
-          <span class="soft-label">SEMESTER GANJIL</span>
-        </div>
-        <div class="stats-grid">
-          <article class="stat-card"><div class="stat-top"><span class="stat-icon burgundy">▤</span><span class="stat-trend">AKTIF</span></div><strong>1</strong><span>Mata Kuliah</span><small>Termasuk mata kuliah percontohan</small></article>
-          <article class="stat-card"><div class="stat-top"><span class="stat-icon gold">♙</span><span class="stat-trend neutral">DATA</span></div><strong>—</strong><span>Mahasiswa Terdaftar</span><small>Menunggu integrasi database</small></article>
-          <article class="stat-card"><div class="stat-top"><span class="stat-icon blue">▣</span><span class="stat-trend neutral">KONTEN</span></div><strong>0</strong><span>Materi & Video</span><small>Konten dapat ditambahkan nanti</small></article>
-          <article class="stat-card"><div class="stat-top"><span class="stat-icon green">☷</span><span class="stat-trend neutral">AKTIVITAS</span></div><strong>0</strong><span>Tugas Dikumpulkan</span><small>Menunggu aktivitas mahasiswa</small></article>
-        </div>
+      <div class="section-heading"><div><h3 id="summaryTitle">Ringkasan Pengajaran</h3><p class="muted" id="summaryDesc">Gambaran aktivitas akademik semester berjalan.</p></div><span class="soft-label">SEMESTER GANJIL</span></div>
+      <div class="stats-grid" id="statsGrid">
+        <article class="stat-card"><div class="stat-top"><span class="stat-icon burgundy">▤</span><span class="stat-trend">AKTIF</span></div><strong>1</strong><span>Mata Kuliah</span><small>Mata kuliah percontohan</small></article>
+        <article class="stat-card"><div class="stat-top"><span class="stat-icon gold">♙</span><span class="stat-trend neutral">DATA</span></div><strong>—</strong><span>Mahasiswa Terdaftar</span><small>Menunggu data kelas</small></article>
+        <article class="stat-card"><div class="stat-top"><span class="stat-icon blue">▣</span><span class="stat-trend neutral">KONTEN</span></div><strong>0</strong><span>Materi & Video</span><small>Belum ada materi diunggah</small></article>
+        <article class="stat-card"><div class="stat-top"><span class="stat-icon green">☷</span><span class="stat-trend neutral">AKTIVITAS</span></div><strong>0</strong><span>Tugas Dikumpulkan</span><small>Belum ada pengumpulan</small></article>
+      </div>
 
-        <div class="lower-grid">
-          <section class="panel courses-panel">
-            <div class="panel-heading"><div><h3>Mata Kuliah Saya</h3><p class="muted">Ruang pengajaran yang dikelola.</p></div><button class="text-btn" data-go="matakuliah">Lihat semua →</button></div>
-            <article class="course-card">
-              <div class="course-accent"><span>IP</span><small>ILMU PEMERINTAHAN</small></div>
-              <div class="course-info"><div class="course-meta"><span class="course-code">IP673211</span><span class="tag-active">Percontohan</span></div><h4>Studi Konstitusi dan Lembaga Negara</h4><p>Semester 4 <span>•</span> 2 SKS <span>•</span> Tahun Akademik 2026/2027</p><div class="course-progress"><div><span>Persiapan ruang kelas</span><b>25%</b></div><div class="progress-track"><i style="width:25%"></i></div></div></div>
-              <button class="arrow-btn" data-go="matakuliah" aria-label="Buka mata kuliah">→</button>
-            </article>
-            <div class="empty-hint">Mata kuliah lain dapat ditambahkan melalui menu Mata Kuliah.</div>
-          </section>
-          <section class="panel quick-panel">
-            <div class="panel-heading"><div><h3>Akses Cepat</h3><p class="muted">Menu pengelolaan utama.</p></div></div>
-            <button class="quick-link" data-go="materi"><span class="quick-icon">▣</span><span><b>Materi & Video</b><small>Atur bahan ajar per pertemuan</small></span><span class="quick-arrow">→</span></button>
-            <button class="quick-link" data-go="tugas"><span class="quick-icon">☷</span><span><b>Pengelolaan Tugas</b><small>Instruksi, setoran, dan koreksi</small></span><span class="quick-arrow">→</span></button>
-            <button class="quick-link" data-go="ujian"><span class="quick-icon">✎</span><span><b>UTS & UAS</b><small>Jadwal dan evaluasi ujian</small></span><span class="quick-arrow">→</span></button>
-            <button class="quick-link" data-go="penilaian"><span class="quick-icon">◎</span><span><b>Rekap Penilaian</b><small>Monitoring capaian mahasiswa</small></span><span class="quick-arrow">→</span></button>
-          </section>
-        </div>
+      <div class="lower-grid">
+        <section class="panel courses-panel"><div class="panel-heading"><div><h3 id="coursePanelTitle">Mata Kuliah Saya</h3><p class="muted" id="coursePanelDesc">Ruang pengajaran yang dikelola.</p></div><button class="text-btn" data-go="matakuliah">Lihat semua →</button></div>
+          <article class="course-card"><div class="course-accent"><span>IP</span><small>ILMU PEMERINTAHAN</small></div><div class="course-info"><div class="course-meta"><span class="course-code">IP673211</span><span class="tag-active">Percontohan</span></div><h4>Studi Konstitusi dan Lembaga Negara</h4><p>Semester 4 <span>•</span> 2 SKS <span>•</span> Tahun Akademik 2026/2027</p><div class="course-progress"><div><span>Persiapan ruang kelas</span><b>25%</b></div><div class="progress-track"><i style="width:25%"></i></div></div></div><button class="arrow-btn" data-go="matakuliah" aria-label="Buka mata kuliah">→</button></article>
+          <div class="empty-hint" id="courseHint">Mata kuliah lain dapat ditambahkan melalui menu Mata Kuliah.</div>
+        </section>
+        <section class="panel quick-panel"><div class="panel-heading"><div><h3 id="quickTitle">Akses Cepat</h3><p class="muted" id="quickDesc">Menu pengelolaan utama.</p></div></div>
+          <button class="quick-link" data-go="materi"><span class="quick-icon">▣</span><span><b>Materi & Video</b><small>Atur bahan ajar per pertemuan</small></span><span class="quick-arrow">→</span></button>
+          <button class="quick-link" data-go="tugas"><span class="quick-icon">☷</span><span><b>Pengelolaan Tugas</b><small>Instruksi, setoran, dan koreksi</small></span><span class="quick-arrow">→</span></button>
+          <button class="quick-link" data-go="ujian"><span class="quick-icon">✎</span><span><b>UTS & UAS</b><small>Jadwal dan evaluasi ujian</small></span><span class="quick-arrow">→</span></button>
+          <button class="quick-link" data-go="penilaian"><span class="quick-icon">◎</span><span><b>Rekap Penilaian</b><small>Monitoring capaian mahasiswa</small></span><span class="quick-arrow">→</span></button>
+        </section>
+      </div>
 
-        <footer class="footer"><span>© 2026 ADARI UM BUTON</span><span>Menjemput Impian, Mewujudkan Menjadi Nyata Bersama UM Buton</span></footer>
-      </section>
+      <section class="creator-panel"><div class="creator-photo-wrap"><img src="assets/farid-yusuf.webp" alt="Farid Yusuf Nur Achmad"></div><div class="creator-copy"><div class="eyebrow">PENGGAGAS, PEMILIK GAGASAN & PENGEMBANG</div><h3>Farid Yusuf Nur Achmad, S.Sos., M.Si.</h3><p>Dosen Program Studi Ilmu Pemerintahan, Fakultas Ilmu Sosial dan Ilmu Politik, Universitas Muhammadiyah Buton.</p><span class="creator-note">ADARI — Administrasi Pengajaran, Metadata & Akademik</span></div><div class="creator-mark">ADARI<span>UM BUTON</span></div></section>
+      <footer class="footer"><span>© 2026 ADARI UM BUTON</span><span>Menjemput Impian, Mewujudkan Menjadi Nyata Bersama UM Buton</span></footer>
+    </section>
 
-      <section class="content subpage hidden" id="subPage">
-        <div class="subpage-head"><div class="eyebrow">ADARI UM BUTON</div><h1 id="subTitle">Mata Kuliah</h1><p class="muted" id="subDesc">Kelola ruang pengajaran.</p></div>
-        <div class="panel placeholder-panel">
-          <div class="placeholder-icon">✦</div><h3 id="placeholderTitle">Modul sedang disiapkan</h3>
-          <p id="placeholderText">Struktur halaman sudah tersedia. Fitur operasional akan diaktifkan pada tahap berikutnya.</p>
-          <button class="btn btn-primary" data-go="dashboard">Kembali ke Dashboard</button>
-        </div>
-        <footer class="footer"><span>© 2026 ADARI UM BUTON</span><span>Universitas Muhammadiyah Buton</span></footer>
-      </section>
-    </main>
-  </div>
-  <div class="mobile-scrim" id="scrim"></div>
-  <script src="app.js"></script>
-</body>
-</html>
+    <section class="content subpage hidden" id="subPage"><div class="subpage-head"><div class="eyebrow">ADARI UM BUTON</div><h1 id="subTitle">Mata Kuliah</h1><p class="muted" id="subDesc">Kelola ruang pengajaran.</p></div><div class="panel placeholder-panel"><div class="placeholder-icon">✦</div><h3 id="placeholderTitle">Modul sedang disiapkan</h3><p id="placeholderText">Struktur halaman sudah tersedia. Fitur operasional akan diaktifkan pada tahap berikutnya.</p><button class="btn btn-primary" data-go="dashboard">Kembali ke Dashboard</button></div><footer class="footer"><span>© 2026 ADARI UM BUTON</span><span>Universitas Muhammadiyah Buton</span></footer></section>
+  </main>
+</div>
+<div class="mobile-scrim" id="scrim"></div>
+<script src="app.js"></script>
+</body></html>

@@ -1,41 +1,24 @@
-const pages = {
-  dashboard: ["Dashboard", "Ringkasan aktivitas pengajaran.", "Dashboard", "Selamat datang di ADARI UM BUTON."],
-  matakuliah: ["Mata Kuliah", "Kelola mata kuliah, kelas, dan tahun akademik.", "Pengelolaan Mata Kuliah", "Pada tahap berikutnya, dosen dapat menambah mata kuliah, menentukan semester, SKS, kelas, dan tahun akademik."],
-  mahasiswa: ["Mahasiswa", "Kelola data mahasiswa dan keanggotaan kelas.", "Data Mahasiswa", "Daftar mahasiswa akan terhubung dengan verifikasi email, nama lengkap, NPM, program studi, dan kelas."],
-  materi: ["Materi & Video", "Atur bahan ajar dan video pembelajaran.", "Materi & Video Pembelajaran", "Setiap mata kuliah akan memiliki materi per pertemuan, file PDF/PPT, tautan referensi, dan video YouTube."],
-  tugas: ["Tugas", "Buat tugas, pantau setoran, dan berikan umpan balik.", "Pengelolaan Tugas", "Modul tugas akan mendukung unggah berkas, tenggat, status pemeriksaan, nilai ambang, catatan dosen, dan rekomendasi perbaikan."],
-  ujian: ["UTS & UAS", "Kelola ujian tengah dan akhir semester.", "Pengelolaan UTS & UAS", "Jadwal, instruksi, soal, batas waktu, pengumpulan jawaban, serta penilaian ujian akan dikelola di sini."],
-  penilaian: ["Penilaian", "Pantau hasil belajar dan ketuntasan mahasiswa.", "Rekap Penilaian", "Rekap nilai tugas, UTS, UAS, nilai akhir, dan status ketuntasan akan tersedia setelah modul penilaian dibangun."]
+const pages={
+ dashboard:{title:'Dashboard',desc:'Ringkasan ruang akademik ADARI.'},
+ matakuliah:{title:'Mata Kuliah',desc:'Kelola daftar mata kuliah dan ruang kelas digital.'},
+ mahasiswa:{title:'Mahasiswa',desc:'Kelola data mahasiswa dan peserta setiap kelas.'},
+ materi:{title:'Materi & Video',desc:'Atur bahan ajar, dokumen, tautan, dan video pembelajaran.'},
+ tugas:{title:'Tugas',desc:'Kelola instruksi, tenggat, pengumpulan, dan umpan balik tugas.'},
+ ujian:{title:'UTS & UAS',desc:'Atur jadwal, instruksi, pelaksanaan, dan evaluasi ujian.'},
+ penilaian:{title:'Penilaian',desc:'Pantau hasil tugas, UTS, UAS, dan nilai akhir mahasiswa.'}
 };
-const dashboard = document.getElementById("dashboardPage");
-const subPage = document.getElementById("subPage");
-const crumb = document.getElementById("crumb");
-function navigate(page) {
-  const p = pages[page] || pages.dashboard;
-  document.querySelectorAll(".nav-link").forEach(a => a.classList.toggle("active", a.dataset.page === page));
-  crumb.textContent = p[0];
-  if (page === "dashboard") {
-    dashboard.classList.remove("hidden");
-    subPage.classList.add("hidden");
-  } else {
-    dashboard.classList.add("hidden");
-    subPage.classList.remove("hidden");
-    document.getElementById("subTitle").textContent = p[0];
-    document.getElementById("subDesc").textContent = p[1];
-    document.getElementById("placeholderTitle").textContent = p[2];
-    document.getElementById("placeholderText").textContent = p[3];
-  }
-  closeMenu();
-}
-function closeMenu() {
-  document.getElementById("sidebar").classList.remove("open");
-  document.getElementById("scrim").classList.remove("show");
-}
-document.querySelectorAll("[data-go]").forEach(el => el.addEventListener("click", () => navigate(el.dataset.go)));
-document.querySelectorAll(".nav-link").forEach(el => el.addEventListener("click", e => { e.preventDefault(); navigate(el.dataset.page); }));
-document.getElementById("menuBtn").addEventListener("click", () => {
-  document.getElementById("sidebar").classList.add("open");
-  document.getElementById("scrim").classList.add("show");
-});
-document.getElementById("closeSidebar").addEventListener("click", closeMenu);
-document.getElementById("scrim").addEventListener("click", closeMenu);
+const dashboard=document.getElementById('dashboardPage');
+const subPage=document.getElementById('subPage');
+const sidebar=document.getElementById('sidebar');
+const scrim=document.getElementById('scrim');
+function go(page){const data=pages[page]||pages.dashboard;document.getElementById('crumb').textContent=data.title;document.querySelectorAll('.nav-link').forEach(a=>a.classList.toggle('active',a.dataset.page===page));if(page==='dashboard'){dashboard.classList.remove('hidden');subPage.classList.add('hidden')}else{dashboard.classList.add('hidden');subPage.classList.remove('hidden');document.getElementById('subTitle').textContent=data.title;document.getElementById('subDesc').textContent=data.desc;document.getElementById('placeholderTitle').textContent=`Modul ${data.title} sedang disiapkan`;document.getElementById('placeholderText').textContent='Kerangka modul telah disediakan. Fitur pengelolaan dan penyimpanan data akan dikembangkan pada tahap berikutnya.'}sidebar.classList.remove('open');scrim.classList.remove('show');window.location.hash=page}
+document.querySelectorAll('[data-page]').forEach(el=>el.addEventListener('click',e=>{e.preventDefault();go(el.dataset.page)}));document.querySelectorAll('[data-go]').forEach(el=>el.addEventListener('click',()=>go(el.dataset.go)));
+document.getElementById('menuBtn').addEventListener('click',()=>{sidebar.classList.add('open');scrim.classList.add('show')});document.getElementById('closeSidebar').addEventListener('click',()=>{sidebar.classList.remove('open');scrim.classList.remove('show')});scrim.addEventListener('click',()=>{sidebar.classList.remove('open');scrim.classList.remove('show')});
+const roleContent={
+ dosen:{title:'Selamat Datang di ADARI UM BUTON.',desc:'Kelola perkuliahan, materi, aktivitas mahasiswa, dan evaluasi dalam satu ruang digital.',eyebrow:'SISTEM INFORMASI AKADEMIK PENGAJARAN',heroTitle:'Belajar, bertumbuh,<br><em>dan berdampak.</em>',heroDesc:'Satu ruang digital untuk menghubungkan dosen, mahasiswa, materi pembelajaran, dan aktivitas akademik.',button:'Jelajahi Ruang Kuliah',summary:'Ringkasan Pengajaran',summaryDesc:'Gambaran aktivitas akademik semester berjalan.',courseTitle:'Mata Kuliah Saya',courseDesc:'Ruang pengajaran yang dikelola.',hint:'Mata kuliah lain dapat ditambahkan melalui menu Mata Kuliah.',quickTitle:'Akses Cepat',quickDesc:'Menu pengelolaan utama.'},
+ mahasiswa:{title:'Selamat Datang, Mahasiswa!' ,desc:'Selamat belajar di ADARI. Temukan materi, ikuti aktivitas perkuliahan, kumpulkan tugas, dan pantau perkembangan akademik Anda.',eyebrow:'RUANG BELAJAR DIGITAL MAHASISWA',heroTitle:'Ruang belajar untuk<br><em>masa depan gemilang.</em>',heroDesc:'Akses perkuliahan dalam satu tempat. Belajar aktif, selesaikan tugas tepat waktu, dan raih capaian terbaik.',button:'Masuk Ruang Kuliah',summary:'Ringkasan Aktivitas Belajar',summaryDesc:'Informasi pembelajaran pada semester berjalan.',courseTitle:'Mata Kuliah Diikuti',courseDesc:'Ruang kelas digital yang tersedia untuk Anda.',hint:'Mata kuliah dan aktivitas kelas akan tampil setelah data mahasiswa terhubung.',quickTitle:'Aktivitas Pembelajaran',quickDesc:'Akses kebutuhan belajar Anda.'}
+};
+function setRole(role){const d=roleContent[role];document.querySelectorAll('.role-btn').forEach(b=>b.classList.toggle('active',b.dataset.role===role));document.getElementById('welcomeTitle').textContent=d.title;document.getElementById('welcomeDesc').textContent=d.desc;document.getElementById('welcomeEyebrow').textContent=d.eyebrow;document.getElementById('heroTitle').innerHTML=d.heroTitle;document.getElementById('heroDesc').textContent=d.heroDesc;document.getElementById('heroButton').innerHTML=d.button+' <span>→</span>';document.getElementById('summaryTitle').textContent=d.summary;document.getElementById('summaryDesc').textContent=d.summaryDesc;document.getElementById('coursePanelTitle').textContent=d.courseTitle;document.getElementById('coursePanelDesc').textContent=d.courseDesc;document.getElementById('courseHint').textContent=d.hint;document.getElementById('quickTitle').textContent=d.quickTitle;document.getElementById('quickDesc').textContent=d.quickDesc;
+ const cards=document.querySelectorAll('.stat-card');if(role==='mahasiswa'){const values=[['▤','KELAS','1','Mata Kuliah Aktif','Ruang kelas percontohan'],['♙','IDENTITAS','—','Data Mahasiswa','Menunggu verifikasi akun'],['▣','MATERI','0','Materi Tersedia','Materi akan tampil di sini'],['☷','TUGAS','0','Tugas Menunggu','Pantau tenggat pengumpulan']];cards.forEach((c,i)=>{c.querySelector('.stat-icon').textContent=values[i][0];c.querySelector('.stat-trend').textContent=values[i][1];c.querySelector('strong').textContent=values[i][2];c.querySelector('span:not(.stat-icon):not(.stat-trend)').textContent=values[i][3];c.querySelector('small').textContent=values[i][4]});}else{const values=[['▤','AKTIF','1','Mata Kuliah','Mata kuliah percontohan'],['♙','DATA','—','Mahasiswa Terdaftar','Menunggu data kelas'],['▣','KONTEN','0','Materi & Video','Belum ada materi diunggah'],['☷','AKTIVITAS','0','Tugas Dikumpulkan','Belum ada pengumpulan']];cards.forEach((c,i)=>{c.querySelector('.stat-icon').textContent=values[i][0];c.querySelector('.stat-trend').textContent=values[i][1];c.querySelector('strong').textContent=values[i][2];c.querySelector('span:not(.stat-icon):not(.stat-trend)').textContent=values[i][3];c.querySelector('small').textContent=values[i][4]});}}
+document.querySelectorAll('.role-btn').forEach(b=>b.addEventListener('click',()=>setRole(b.dataset.role)));
+const initial=location.hash.replace('#','');if(pages[initial])go(initial);else go('dashboard');
